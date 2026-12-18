@@ -1,0 +1,19 @@
+# Virtual environments
+venv/
+.venv/
+.venv-*/
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Secrets
+.env
+.env.*
+
+# Editor files
+.vscode/
+.DS_Store
+
+# Test cache
+.pytest_cache/
