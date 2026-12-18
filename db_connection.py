@@ -13,13 +13,14 @@ with psycopg.connect(
 
         cursor.execute(
             """
-            INSERT INTO users (name, age, gender)
-            VALUES (%s, %s, %s)
+            UPDATE users
+            SET age = %s
+            WHERE id = %s
             RETURNING *
             """,
-            ("Rahul", 25, "M")
+            (26, 5)
         )
 
-        new_user = cursor.fetchone()
+        updated_user = cursor.fetchone()
 
-        print("Inserted user:", new_user)
+        print("Updated user:", updated_user)
