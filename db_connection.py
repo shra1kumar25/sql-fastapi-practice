@@ -1,24 +1,25 @@
+import os
 import psycopg
 
-conn = psycopg.connect(
+with psycopg.connect(
     dbname="sql_practice",
     user="postgres",
-    password="YOUR_NEW_PASSWORD",
+    password=os.getenv("PGPASSWORD"),
     host="localhost",
-    port="5432"
-)
+    port=5432
+) as conn:
 
-cursor = conn.cursor()
+    with conn.cursor() as cursor:
 
-cursor.execute(
-    "SELECT * FROM users WHERE name = %s",
-    ("A",)
-)
+        cursor.execute(
+            """
+            INSERT INTO users (name, age, gender)
+            VALUES (%s, %s, %s)
+            RETURNING *
+            """,
+            ("Rahul", 25, "M")
+        )
 
-users = cursor.fetchall()
+        new_user = cursor.fetchone()
 
-for user in users:
-    print(user)
-
-cursor.close()
-conn.close()
+        print("Inserted user:", new_user)
